@@ -1,6 +1,5 @@
-"""Checks the built site in Chromium. Serve docs/ first, then run in WSL:
-  cd /mnt/c/trifecta/site/docs && python3 -m http.server 8766 &
-  ~/.venvs/shots/bin/python /mnt/c/trifecta/site/check.py [shots]
+"""Checks the built site in Chromium. Run in WSL:
+  ~/.venvs/shots/bin/python check.py --serve [shots]
 
 Reports: sideways overflow at eight widths, headlines over two lines, console errors, failed and
 third-party requests, where a link into the page lands, project links, and what the page does with
@@ -10,8 +9,18 @@ import pathlib, sys
 from playwright.sync_api import sync_playwright
 
 BASE = "http://localhost:8766/"
-OUT = pathlib.Path("/mnt/c/trifecta/.taste-skill/inspect/check"); OUT.mkdir(parents=True, exist_ok=True)
-SECTIONS = ["top", "story", "order", "alarm", "buoy", "pipeline", "house", "strings", "work", "record", "contact"]
+if "--serve" in sys.argv:
+    import atexit, functools, http.server, threading
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+    handler = functools.partial(QuietHandler, directory=str(pathlib.Path(__file__).resolve().parent / "docs"))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    atexit.register(server.shutdown)
+    BASE = f"http://127.0.0.1:{server.server_port}/"
+OUT = pathlib.Path(__file__).resolve().parent / ".inspect" / "check"; OUT.mkdir(parents=True, exist_ok=True)
+SECTIONS = ["top", "everyday", "story", "order", "alarm", "buoy", "pipeline", "house", "strings", "work", "record", "contact"]
 ARGS = ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 bad = []
 
@@ -88,7 +97,7 @@ with sync_playwright() as pw:
 
     # 3. links into the page land on their target
     for w, h in ((390, 844), (1440, 900)):
-        for target in ("work", "record", "contact", "p-goingdown", "p-scripture"):
+        for target in ("everyday", "work", "record", "contact", "p-commonplace", "p-saturday", "p-goingdown", "p-scripture"):
             page = b.new_page(viewport={"width": w, "height": h})
             page.goto(BASE + "#" + target, wait_until="load"); page.wait_for_timeout(1800)
             got = page.evaluate("""id => { const t = document.getElementById(id), r = t.getBoundingClientRect();
@@ -97,6 +106,15 @@ with sync_playwright() as pw:
             ok = not got["hidden"] and (abs(got["top"] - 52) <= 24 or got["atEnd"])
             note(ok, f"{w}px: #{target} lands at {got['top']}px from the top{' (page end)' if got['atEnd'] else ''}")
             page.close()
+
+    for width in (390, 1280):
+        page = b.new_page(viewport={"width": width, "height": 844}, reduced_motion="reduce")
+        page.goto(BASE+"#everyday", wait_until="networkidle")
+        for case in ("busy", "meal", "quiet", "outing"):
+            page.locator(f'input[name="day"][value="{case}"]').check()
+            visible = page.locator("[data-day]:visible")
+            note(visible.count()==1 and visible.get_attribute("data-day")==case, f"{width}px: demo shows {case} only")
+        page.close()
 
     # 4. picking a project: address in the bar, panel on screen on a phone, model not drawn off screen
     page = b.new_page(viewport={"width": 390, "height": 844})
@@ -162,3 +180,4 @@ with sync_playwright() as pw:
 print("\n%d problem(s)" % len(bad))
 for x in bad:
     print(" -", x)
+sys.exit(bool(bad))

@@ -15,9 +15,19 @@ GH = "https://github.com/jbarnell1/"
 # Live projects come first. The first fact of every project is its state, and it starts with one
 # of: Live, Released, In progress, Private, Finished, Past.
 PROJECTS = [
+ ("commonplace", "Commonplace", "Home", "home", "2026",
+  "Some things are worth keeping for years. A busy afternoon stops mattering by dinner. I built a private library that treats them differently. Notes can link to each other and travel with me as Markdown. Updates from other apps expire unless the source refreshes them.",
+  [("State", "Live on my home server"), ("Built with", "Python, FastAPI, PostgreSQL"), ("Shares with Saturday", "One suggestion and its reason"), ("Take it with you", "Linked Markdown for Obsidian")],
+  [("Try the example", "#everyday"), ("Source", GH + "saturday-planner/tree/4df41f91c1274856a9068f84762bb1849ec8c6ab/commonplace")],
+  "commonplace", "Commonplace showing two linked notes about a little free library and a book sale, with sample data"),
+ ("saturday", "Saturday", "Home", "home", "2026",
+  "I started with a question I kept asking on Friday nights. Where could we take the kids tomorrow? Saturday checks weather, opening hours and the budget. It grew into a daily planner for the work around an outing, too, from packing the bag to remembering a conversation on the drive home.",
+  [("State", "Live at home and open source"), ("Built with", "Python, FastAPI, SQLite"), ("Planning", "Family outings, routines and time together"), ("Design", "A phone-first web app")],
+  [("Source", GH + "saturday-planner"), ("Try the example", "#everyday")],
+  "saturday", "Saturday's sample Today view with an idea for showing appreciation, a routine and a follow-up"),
  ("buoy", "Buoy Money", "Product", "product", "2025 to now",
   "A budgeting app where each category earns a daily allowance, so the budget counts up as the month goes on. There is a hosted edition and a free self-hosted one.",
-  [("State", "Live on the web and Google Play"), ("Built with", "Flutter, .NET 10, PostgreSQL"), ("Connects to", "Plaid, Stripe, MCP"), ("Releases", "78, latest v1.5.37")],
+  [("State", "Live on the web and Google Play"), ("Built with", "Flutter, .NET 10, PostgreSQL"), ("Connects to", "Plaid, Stripe, MCP"), ("Editions", "Hosted and self-hosted")],
   [("buoymoney.com", "https://buoymoney.com"), ("Source", "https://github.com/BuoyMoney/buoy-money")],
   "buoy-budgets", "Buoy Money budgets screen on desktop"),
  ("scripture", "Scripture Solace", "Media", "play", "2024 to now",
@@ -41,9 +51,9 @@ PROJECTS = [
   [("State", "In progress: the software works, no physical build yet"), ("Built with", "Python, numpy, Numba"), ("Exports", "True-size templates, a printable drilling jig, DXF"), ("Licence", "MIT")],
   [("Source", GH + "string-art-studio")], "stringart-hero", "A portrait beside two string art renders and the phone build mode"),
  ("listener", "Listener", "Hardware", "hard", "2026",
-  "An all-day audio wearable on a circuit board I designed around an ESP32-S3. It uploads to a GPU server at home that transcribes, works out who was speaking and pulls out tasks, so no company holds a recording of my day.",
-  [("State", "In progress: board built and working, files not yet published"), ("Board", "Custom two-layer PCB, 87 by 65 mm"), ("Server", "WhisperX, pyannote, Ollama"), ("Decision records", "57")],
-  [("Source", GH + "listener")], None, None),
+  "I wanted a way to revisit a promise I made in conversation. I designed a wearable recorder, then built an Android client to try the same idea with a phone. With everyone’s permission, it saves speech clips for processing on my own hardware. The review screen puts each suggested task beside the words that prompted it.",
+  [("State", "Working hardware and Android client"), ("Board", "Two-layer ESP32-S3 board, 87 by 65 mm"), ("Android", "On-device speech detection and a one-tap mic pause"), ("Processing", "WhisperX, pyannote, Ollama")],
+  [("Source", GH + "listener"), ("Android client", GH + "listener/tree/1477bb33b175c183f7f9e90bf955c464232e1cdb/android")], None, None),
  ("goingdown", "Going Down", "Game", "play", "2026",
   "A co-op suspense game for up to eight players. Convicts ride a lift down through a buried city and are paid for instrument readings taken close to things that each obey one unbreakable rule. There are no weapons.",
   [("State", "In progress: playable in a browser, no ending yet"), ("Built with", "Godot 4, typed GDScript"), ("Characters", "Built and rigged by Blender scripts")],
@@ -58,8 +68,8 @@ PROJECTS = [
   [("State", "Private, runs at home"), ("Runs on", "Ollama, Open WebUI"), ("Hardware", "One 12 GB GPU")],
   [], None, None),
  ("homelab", "The homelab", "Home", "home", "Ongoing",
-  "Two machines at home running about 48 containers: photos, media, documents, passwords and monitoring. Everything is reachable only over Tailscale, with no ports forwarded.",
-  [("State", "Private, runs at home"), ("Runs on", "Docker, Tailscale, AdGuard Home"), ("GPU", "RTX 4070 Super, for local models"), ("Backups", "Hourly, with restic")],
+  "My home server runs the apps that organize our photos, documents and day-to-day plans. A separate machine handles requests for local models. Interactive questions get priority over queued background jobs.",
+  [("State", "Private, runs at home"), ("Runs on", "Docker, Tailscale, AdGuard Home"), ("Compute", "A shared GPU for local models"), ("Backups", "Scheduled with restic")],
   [], None, None),
  ("khel", "Kansas pipeline", "Science", "early", "2021",
   "The Python package I wrote at the Kansas state lab to move SARS-CoV-2 sequencing data from the instruments to the epidemiologists.",
@@ -192,8 +202,8 @@ def inline_images(page):
 
 
 SITE = "https://jonathanbarnell.com/"
-DESC = ("Senior software engineer in Topeka, Kansas. From a state public health lab to AI agent systems, "
-        "a live budgeting app and a shelf of self-hosted projects.")
+DESC = ("Jonathan Barnell builds AI agents at Alarm.com and created Buoy Money, Saturday, "
+        "Commonplace and Listener. Software, hardware and interactive demos from Topeka, Kansas.")
 PERSON = {
     "@context": "https://schema.org", "@type": "Person", "name": "Jonathan Barnell", "url": SITE,
     "image": SITE + "img/headshot.webp", "jobTitle": "Senior software engineer",
@@ -217,7 +227,7 @@ def hosted(page):
         '<link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>',
         '<meta property="og:type" content="website">',
         f'<meta property="og:url" content="{SITE}">',
-        '<meta property="og:title" content="Jonathan Barnell">',
+        '<meta property="og:title" content="Jonathan Barnell | Software engineer">',
         f'<meta property="og:description" content="{e(DESC)}">',
         f'<meta property="og:image" content="{SITE}og.png">',
         '<meta property="og:image:width" content="1200">',
@@ -226,7 +236,7 @@ def hosted(page):
         '<meta name="twitter:card" content="summary_large_image">',
         '<script type="application/ld+json">' + json.dumps(PERSON, separators=(",", ":")) + '</script>',
     ]) + "\n"
-    head = head.replace("<title>Jonathan Barnell Portfolio</title>", "<title>Jonathan Barnell</title>")
+    head = head.replace("<title>Jonathan Barnell Portfolio</title>", "<title>Jonathan Barnell | Senior software engineer</title>")
     head = head.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
     return (SKELETON + meta + head + '</head>\n<body>\n<header class="bar">' + body + "\n</body>\n</html>\n")
 
@@ -264,6 +274,7 @@ def main():
     t = (HERE / "template.html").read_text(encoding="utf-8")
     strings = (HERE / "data" / "strings.json").read_text(encoding="utf-8").strip()
     page = t.replace("{{SPINES}}", spines()).replace("{{PANELS}}", panels()).replace("{{STRINGS}}", strings)
+    page = page.replace("{{PROJECT_COUNT}}", str(len(PROJECTS)))
     local = SKELETON + "</head>\n<body>\n" + page + "\n</body>\n</html>\n"
     (HERE / "index.html").write_text(local, encoding="utf-8")
     single = inline_images(page)

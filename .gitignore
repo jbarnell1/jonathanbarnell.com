@@ -5,3 +5,4 @@ img/*.jpg
 /index.html
 /portfolio.html
 __pycache__/
+/.inspect/

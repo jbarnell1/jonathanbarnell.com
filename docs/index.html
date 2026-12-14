@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Senior software engineer in Topeka, Kansas. From a state public health lab to AI agent systems, a live budgeting app and a shelf of self-hosted projects.">
+<meta name="description" content="Jonathan Barnell builds AI agents at Alarm.com and created Buoy Money, Saturday, Commonplace and Listener. Software, hardware and interactive demos from Topeka, Kansas.">
 <meta name="theme-color" content="#2436ff">
 <link rel="canonical" href="https://jonathanbarnell.com/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,15 +13,15 @@
 <link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jonathanbarnell.com/">
-<meta property="og:title" content="Jonathan Barnell">
-<meta property="og:description" content="Senior software engineer in Topeka, Kansas. From a state public health lab to AI agent systems, a live budgeting app and a shelf of self-hosted projects.">
+<meta property="og:title" content="Jonathan Barnell | Software engineer">
+<meta property="og:description" content="Jonathan Barnell builds AI agents at Alarm.com and created Buoy Money, Saturday, Commonplace and Listener. Software, hardware and interactive demos from Topeka, Kansas.">
 <meta property="og:image" content="https://jonathanbarnell.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jonathan Barnell, senior software engineer in Topeka, Kansas">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jonathan Barnell","url":"https://jonathanbarnell.com/","image":"https://jonathanbarnell.com/img/headshot.webp","jobTitle":"Senior software engineer","worksFor":{"@type":"Organization","name":"Alarm.com"},"address":{"@type":"PostalAddress","addressLocality":"Topeka","addressRegion":"KS","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/jonathanbarnell","https://github.com/jbarnell1"]}</script>
-<title>Jonathan Barnell</title>
+<title>Jonathan Barnell | Senior software engineer</title>
 <style>
 @font-face{font-family:"Red Hat Display";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/red-hat-display-900.woff2) format("woff2")}
 @font-face{font-family:"Red Hat Text";font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/red-hat-text.woff2) format("woff2")}
@@ -378,6 +378,73 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
   td:nth-child(3)::after{content:" · "}
   .foot .meta{flex-direction:column;align-items:flex-start}
 }
+/* A folded page on the cover, with an interactive sample from the planner. */
+.hero-base{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.latest{display:flex;align-items:center;gap:16px;font-weight:500;font-size:clamp(18px,1.6vw,26px);text-decoration:none}
+.latest svg{width:clamp(76px,8vw,140px)}
+.latest small,.edition,.day-response small,.day-copy legend{display:block;font-weight:500;font-size:.78rem;letter-spacing:.11em;text-transform:uppercase}
+.latest small{color:#dbff68;margin-bottom:4px}
+.latest b{display:inline-block;margin-left:6px}
+.latest:hover b{transform:translateY(4px)}
+.everyday{--g:#f6f4e9;--i:#080d39}
+.everyday .wrap{padding-block:clamp(40px,6vw,100px)}
+.edition{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid;padding-bottom:18px}
+.edition a{letter-spacing:.03em}
+.day-demo{display:grid;grid-template-columns:5fr 6fr;gap:7vw;align-items:center;margin-block:clamp(40px,5.5vw,84px)}
+.day-copy h2{font-size:clamp(2.5rem,5.8vw,6.2rem);max-width:10ch;text-wrap:initial}
+.day-copy p{margin-top:20px;max-width:38ch}
+.day-copy p:not(.lead){max-width:44ch}
+.day-copy fieldset{border:0;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.day-copy legend{padding:0;margin-bottom:12px}
+.day-copy label{cursor:pointer;position:relative}
+.day-copy input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.day-copy label span{display:flex;align-items:center;min-height:46px;padding:0 clamp(10px,1.2vw,22px);border:1.5px solid var(--i);font-weight:500;font-size:1rem}
+.day-copy label:hover span{background:#e7e5dd}
+.day-copy input:focus-visible+span{outline:3px solid var(--blue);outline-offset:4px}
+.day-copy input:checked+span{background:var(--i);color:white}
+.postcard{--sky:#8dc9ff;--sun:#fff295;--ridge:#5b86fd;--hill:#bddf70;background:white;border:2px solid var(--i);box-shadow:10px 10px 0 var(--i);margin:0 10px 10px 0}
+.land{display:block;width:100%;height:auto;border-bottom:2px solid var(--i)}
+.day-response{display:grid;padding:clamp(22px,3vw,56px)}
+.day-response>div{grid-area:1/1;visibility:hidden}
+.day-response small{color:#3f4b68;margin-bottom:14px}
+.day-response p{font-size:clamp(1.3rem,2.25vw,2.6rem);font-weight:500;line-height:1.18;letter-spacing:-.025em}
+.day-demo:has([value="outing"]:checked) [data-day="outing"],
+.day-demo:has([value="meal"]:checked) [data-day="meal"],
+.day-demo:has([value="busy"]:checked) [data-day="busy"],
+.day-demo:has([value="quiet"]:checked) [data-day="quiet"]{visibility:visible}
+.day-demo:has([value="busy"]:checked) .postcard{--sky:#d3d6ed;--sun:#ff633e;--ridge:#818ac4;--hill:#b2c6ed}
+.day-demo:has([value="meal"]:checked) .postcard{--sky:#ffa177;--sun:#fff283;--ridge:#ff5a36;--hill:#e0bfd5}
+.day-demo:has([value="quiet"]:checked) .postcard{--sky:#273386;--sun:#f4f9ff;--ridge:#4854ac;--hill:#879be6}
+.day-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw}
+.day-index a{border-top:2px solid;padding-top:14px;text-decoration:none}
+.day-index strong{display:flex;align-items:center;justify-content:space-between;font-family:var(--display);font-size:clamp(1.35rem,2.45vw,2.75rem);line-height:1.12;letter-spacing:-.03em;margin-bottom:10px}
+.day-index b{font-family:var(--text);font-weight:400;color:var(--blue)}
+.day-index a:hover strong{color:var(--blue)}
+.day-index span{font-size:clamp(1rem,1.2vw,1.25rem)}
+@supports not selector(:has(*)){.day-response>div:first-child{visibility:visible}.day-copy fieldset{display:none}}
+@media(max-width:900px){
+  .hero-base{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;gap:22px}
+  .hero .wrap{min-height:0;padding-block:calc(var(--bar) + clamp(54px,10svh,110px)) 40px}
+  .hero-foot{width:min(100%,34rem)}
+  .hero h1{align-self:start}
+  .hero-base{gap:32px}
+  .latest svg{width:64px}.latest{font-size:17px;gap:10px}
+  .day-demo{grid-template-columns:1fr;gap:34px}
+  .day-copy h2{font-size:clamp(2.5rem,8.5vw,5rem);max-width:none}
+  .day-copy p,.day-copy p:not(.lead){max-width:56ch}
+  .day-index{grid-template-columns:1fr;gap:28px}
+  .day-index strong{font-size:1.65rem}
+  .day-response p{font-size:clamp(1.32rem,4.5vw,2rem)}
+}
+@media(max-width:420px){
+  .hero-row{gap:10px 14px}
+  .hero-links{gap:14px}
+  .hero-row .btn{padding:0 14px}
+  .hero-foot p{max-width:none}
+  .day-copy label span{font-size:.92rem;padding-inline:9px}
+  .edition,.edition a{font-size:.7rem;letter-spacing:.035em}
+  .postcard{box-shadow:6px 6px var(--i);margin:0 6px 6px 0}
+}
 </style>
 <script>if('IntersectionObserver' in window)document.documentElement.classList.add('js')</script>
 
@@ -387,8 +454,9 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
   <a class="skip" href="#main">Skip to content</a>
   <a href="#top">Jonathan Barnell</a>
   <nav aria-label="Sections">
+    <a href="#everyday">Latest</a>
     <a class="opt" href="#story">Story</a>
-    <a class="opt" href="#work">Work</a>
+    <a class="opt" href="#work">Projects</a>
     <a class="opt" href="#record">Record</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -398,8 +466,18 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
 <section class="band f-blue hero" id="top">
   <div class="wrap">
     <h1><span class="l1 rv">Jonathan</span><span class="l2 rv" style="--d:1">Barnell</span></h1>
+    <div class="hero-base">
+    <a class="latest rv" href="#everyday" style="--d:2">
+      <svg viewBox="0 0 124 100" aria-hidden="true">
+        <path d="M6 58 60 33l58 26-54 27Z" transform="translate(0 11)" fill="#0a0a0a"/>
+        <path d="M6 58 60 33l58 26-54 27Z" transform="translate(0 -3)" fill="#fff" stroke="#2436ff" stroke-width="3"/>
+        <path class="cover" d="M6 58 60 33l58 26-54 27Z" transform="translate(0 -20)" fill="#dbff68" stroke="#2436ff" stroke-width="3"/>
+        <path d="M41 40 60 31l20 9-19 9Z" fill="#0a0a0a"/>
+      </svg>
+      <span><small>Latest work</small>Software for home <b aria-hidden="true">↓</b></span>
+    </a>
     <div class="hero-foot">
-      <p class="rv" style="--d:3">Senior software engineer in Topeka, Kansas. I taught myself to code in a state public health lab during COVID. Now I build AI agent systems at Alarm.com, and my own products at night.</p>
+      <p class="rv" style="--d:3">I’m a senior software engineer in Topeka, Kansas. I build AI agents at Alarm.com. After hours, I make tools my family uses every day.</p>
       <div class="hero-row rv" style="--d:4">
         <a class="btn" href="#work">See the work</a>
         <span class="hero-links">
@@ -408,6 +486,58 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
           <a class="link" href="https://github.com/jbarnell1">GitHub</a>
         </span>
       </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="band everyday" id="everyday" aria-labelledby="day-heading">
+  <div class="wrap">
+    <div class="edition"><span>At home / 2026</span><a class="link" href="#work">All 16 projects ↓</a></div>
+    <div class="day-demo">
+      <div class="day-copy">
+        <h2 id="day-heading">One small thing</h2>
+        <p class="lead">I wanted to get better at following through. A longer list of reminders was the last thing I needed.</p>
+        <p>So I built Commonplace to give Saturday, my family planner, one useful idea at a time. When the day changes, the suggestion can disappear on its own.</p>
+        <fieldset id="day-options">
+          <legend>Pick a sample day</legend>
+          <label><input type="radio" name="day" value="outing" checked><span>Day out</span></label>
+          <label><input type="radio" name="day" value="busy"><span>Busy</span></label>
+          <label><input type="radio" name="day" value="meal"><span>Dinner</span></label>
+          <label><input type="radio" name="day" value="quiet"><span>Quiet</span></label>
+        </fieldset>
+      </div>
+      <div class="postcard">
+        <svg viewBox="0 0 620 224" aria-hidden="true" class="land">
+          <rect width="620" height="224" fill="var(--sky)"/>
+          <circle cx="408" cy="101" r="68" fill="var(--sun)"/>
+          <path fill="#fff" d="M33 68a24 24 0 0 1 24-19 38 38 0 0 1 72-3 26 26 0 0 1 32 22Zm455 25a19 19 0 0 1 20-17 29 29 0 0 1 54 1 20 20 0 0 1 23 16Z"/>
+          <path fill="var(--ridge)" d="M0 136Q92 71 211 134T450 131Q549 73 620 105V224H0Z"/>
+          <path fill="var(--hill)" d="M0 180Q135 217 279 149T620 177V224H0Z"/>
+          <path fill="#fff9e9" d="M371 144Q201 161 241 187Q269 203 119 224H307Q367 200 293 184Q232 168 371 144Z"/>
+          <path fill="#fff9e9" d="M325 111 354 82l29 29v36h-58Z"/>
+          <path fill="#ff482d" d="m315 113 39-39 39 39h-12l-27-27-27 27Zm39-39h63l37 39h-61Z"/>
+          <path fill="#080d39" d="M383 113h63v34h-63Zm-36 34v-17a7 7 0 0 1 14 0v17Zm7-45 5 5-5 5-5-5Z"/>
+          <path fill="var(--sun)" d="M396 122h12v12h-12Zm26 0h12v12h-12Z"/>
+          <g fill="#080d39">
+            <path id="pine" d="m0 0-22 46h9l-16 31h12l-21 37h34v20h8v-20h34L17 77h12L13 46h9Z" transform="translate(64 42)"/>
+            <path d="m142 78-24 49h10l-20 39h30v22h8v-22h30l-20-39h10Zm388-34-28 56h12l-21 41h33v21h8v-21h32l-21-41h13Zm58 18-24 49h11l-19 37h28v20h8v-20h30l-20-37h10Z"/>
+            <path d="M0 154Q102 145 218 224H0ZM620 138Q498 133 352 224H620Z"/>
+          </g>
+          <path d="M205 62q10-1 15 7 4-10 14-11m21-16q7-1 11 5 3-7 10-8" stroke="#080d39" stroke-width="4" fill="none"/>
+        </svg>
+        <div class="day-response" aria-live="polite" aria-atomic="true">
+          <div data-day="outing"><small>Family outing · Free ideas</small><p>Pack a snack and choose a walk together that costs nothing.</p></div>
+          <div data-day="busy"><small>Full calendar</small><p>Keep it simple. Clear one surface and put everything away before the evening rush.</p></div>
+          <div data-day="meal"><small>Dinner planned</small><p>Dinner is on the calendar. Check what needs thawing and take the dishes afterward.</p></div>
+          <div data-day="quiet"><small>No current signals</small><p>Nothing needs a nudge right now.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="day-index">
+      <a href="#p-commonplace"><strong>Commonplace <b>↘</b></strong><span>A private library for notes. It gives Saturday a suggestion without giving it access to the notebook.</span></a>
+      <a href="#p-saturday"><strong>Saturday <b>↘</b></strong><span>A family planner that started with weekend outings and grew to cover the other six days.</span></a>
+      <a href="#p-listener"><strong>Listener <b>↘</b></strong><span>A wearable and an Android app for reviewing promises after a conversation, with permission.</span></a>
     </div>
   </div>
 </section>
@@ -428,7 +558,7 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
       <h2 class="rv">Lab bench to production</h2>
       <div class="lead stack">
         <p class="rv" style="--d:1">I trained as a molecular biologist. In March 2020 I started at the Kansas state public health lab as a microbiologist, running COVID tests. The sequencing team was tracking samples in spreadsheets, so I learned Python and built the pipeline that replaced them.</p>
-        <p class="rv" style="--d:2">I went on to complete the six core courses of Penn's master's in computer and information technology and stopped there, because by then the job was teaching me more. I joined Alarm.com in 2022 and work on AI agent systems today. At night I build my own products: a budgeting app that is live on the web and Google Play, a wearable on a circuit board I designed, and the self-hosted software my household runs on.</p>
+        <p class="rv" style="--d:2">I joined Alarm.com in 2022 and completed the six core courses of Penn’s master’s program in computer and information technology. I decided to keep learning on the job. These days I work on AI agents, run <a class="link" href="#buoy">Buoy Money</a> and occasionally design a circuit board.</p>
       </div>
     </div>
   </div>
@@ -494,7 +624,7 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
     </div>
     <dl class="bf kv2 rv" style="--d:1">
       <div><dt>First commit</dt><dd>July 2025</dd></div>
-      <div><dt>Releases</dt><dd class="tnum">78, latest v1.5.37</dd></div>
+      <div><dt>Available on</dt><dd>Web and Google Play</dd></div>
       <div><dt>Commits</dt><dd class="tnum">2,570</dd></div>
       <div><dt>Code</dt><dd>About 335,000 lines of C# and Dart</dd></div>
       <div><dt>Tests</dt><dd>More than 4,000</dd></div>
@@ -544,8 +674,8 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
   <div class="wrap grid">
     <div class="tell">
       <h2 class="rv">Kept at home</h2>
-      <p class="lead rv" style="--d:1">Photos, documents, health records, the budget and the media library live on two machines at home. They stay on hardware I own, reachable only over Tailscale, with no ports open to the internet.</p>
-      <p class="rv" style="--d:2">These four are apps I wrote for it. Each one, and the rest of what runs there, is on <a class="link" href="#work">the shelf below</a>.</p>
+      <p class="lead rv" style="--d:1">I like having the server in the house. I can open a photo library on my phone, turn a trip into a highlight reel and put the finished film right back beside the photos.</p>
+      <p class="rv" style="--d:2">I built these four interfaces for jobs that happen away from a desk. Pick one to see <a class="link" href="#work">how it works</a>.</p>
     </div>
     <div class="phones">
       <figure class="rv"><img src="img/listener-phone.webp" width="440" height="952" loading="lazy" alt="Listener on a phone: tasks it heard today, each with the sentence it came from"><figcaption><a class="link" href="#p-listener">Listener</a></figcaption></figure>
@@ -583,9 +713,11 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
   <div class="wrap">
     <div class="shelf-head">
       <h2 class="rv">Everything on the shelf</h2>
-      <p class="rv" style="--d:1">Fourteen projects, live ones first. The colour is the kind of work, and each one says what state it is in.</p>
+      <p class="rv" style="--d:1">16 projects, from my first Python package to the tools I use at home. Pick a title to see the build, the tradeoffs and the source where it’s public.</p>
     </div>
     <div class="shelf rv" style="--d:2" id="shelf">
+      <a class="spine" href="#p-commonplace" aria-controls="p-commonplace" data-g="home"><span class="nm">Commonplace</span><span class="dc">Home</span></a>
+      <a class="spine" href="#p-saturday" aria-controls="p-saturday" data-g="home"><span class="nm">Saturday</span><span class="dc">Home</span></a>
       <a class="spine" href="#p-buoy" aria-controls="p-buoy" data-g="product"><span class="nm">Buoy Money</span><span class="dc">Product</span></a>
       <a class="spine" href="#p-scripture" aria-controls="p-scripture" data-g="play"><span class="nm">Scripture Solace</span><span class="dc">Media</span></a>
       <a class="spine" href="#p-highlights" aria-controls="p-highlights" data-g="home"><span class="nm">Highlights</span><span class="dc">Home</span></a>
@@ -603,10 +735,22 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
     </div>
     <p class="sr" aria-live="polite" id="shelf-say"></p>
     <div class="panels" id="panels">
+      <article class="panel" id="p-commonplace">
+        <h3>Commonplace</h3>
+        <div class="blurb"><p class="lead">Some things are worth keeping for years. A busy afternoon stops mattering by dinner. I built a private library that treats them differently. Notes can link to each other and travel with me as Markdown. Updates from other apps expire unless the source refreshes them.</p><p class="links"><a class="link" href="#everyday">Try the example</a><a class="link" href="https://github.com/jbarnell1/saturday-planner/tree/4df41f91c1274856a9068f84762bb1849ec8c6ab/commonplace">Source</a></p></div>
+        <dl class="pf kv"><div><dt>When</dt><dd>2026</dd></div><div><dt>State</dt><dd>Live on my home server</dd></div><div><dt>Built with</dt><dd>Python, FastAPI, PostgreSQL</dd></div><div><dt>Shares with Saturday</dt><dd>One suggestion and its reason</dd></div><div><dt>Take it with you</dt><dd>Linked Markdown for Obsidian</dd></div></dl>
+        <figure class="pic"><img src="img/commonplace.webp" width="1200" height="880" loading="lazy" alt="Commonplace showing two linked notes about a little free library and a book sale, with sample data"></figure>
+      </article>
+      <article class="panel" id="p-saturday">
+        <h3>Saturday</h3>
+        <div class="blurb"><p class="lead">I started with a question I kept asking on Friday nights. Where could we take the kids tomorrow? Saturday checks weather, opening hours and the budget. It grew into a daily planner for the work around an outing, too, from packing the bag to remembering a conversation on the drive home.</p><p class="links"><a class="link" href="https://github.com/jbarnell1/saturday-planner">Source</a><a class="link" href="#everyday">Try the example</a></p></div>
+        <dl class="pf kv"><div><dt>When</dt><dd>2026</dd></div><div><dt>State</dt><dd>Live at home and open source</dd></div><div><dt>Built with</dt><dd>Python, FastAPI, SQLite</dd></div><div><dt>Planning</dt><dd>Family outings, routines and time together</dd></div><div><dt>Design</dt><dd>A phone-first web app</dd></div></dl>
+        <figure class="pic"><img src="img/saturday.webp" width="1440" height="900" loading="lazy" alt="Saturday&#x27;s sample Today view with an idea for showing appreciation, a routine and a follow-up"></figure>
+      </article>
       <article class="panel" id="p-buoy">
         <h3>Buoy Money</h3>
         <div class="blurb"><p class="lead">A budgeting app where each category earns a daily allowance, so the budget counts up as the month goes on. There is a hosted edition and a free self-hosted one.</p><p class="links"><a class="link" href="https://buoymoney.com">buoymoney.com</a><a class="link" href="https://github.com/BuoyMoney/buoy-money">Source</a></p></div>
-        <dl class="pf kv"><div><dt>When</dt><dd>2025 to now</dd></div><div><dt>State</dt><dd>Live on the web and Google Play</dd></div><div><dt>Built with</dt><dd>Flutter, .NET 10, PostgreSQL</dd></div><div><dt>Connects to</dt><dd>Plaid, Stripe, MCP</dd></div><div><dt>Releases</dt><dd>78, latest v1.5.37</dd></div></dl>
+        <dl class="pf kv"><div><dt>When</dt><dd>2025 to now</dd></div><div><dt>State</dt><dd>Live on the web and Google Play</dd></div><div><dt>Built with</dt><dd>Flutter, .NET 10, PostgreSQL</dd></div><div><dt>Connects to</dt><dd>Plaid, Stripe, MCP</dd></div><div><dt>Editions</dt><dd>Hosted and self-hosted</dd></div></dl>
         <figure class="pic"><img src="img/buoy-budgets.webp" width="1100" height="688" loading="lazy" alt="Buoy Money budgets screen on desktop"></figure>
       </article>
       <article class="panel tallpic" id="p-scripture">
@@ -641,8 +785,8 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
       </article>
       <article class="panel" id="p-listener">
         <h3>Listener</h3>
-        <div class="blurb"><p class="lead">An all-day audio wearable on a circuit board I designed around an ESP32-S3. It uploads to a GPU server at home that transcribes, works out who was speaking and pulls out tasks, so no company holds a recording of my day.</p><p class="links"><a class="link" href="https://github.com/jbarnell1/listener">Source</a></p></div>
-        <dl class="pf kv"><div><dt>When</dt><dd>2026</dd></div><div><dt>State</dt><dd>In progress: board built and working, files not yet published</dd></div><div><dt>Board</dt><dd>Custom two-layer PCB, 87 by 65 mm</dd></div><div><dt>Server</dt><dd>WhisperX, pyannote, Ollama</dd></div><div><dt>Decision records</dt><dd>57</dd></div></dl>
+        <div class="blurb"><p class="lead">I wanted a way to revisit a promise I made in conversation. I designed a wearable recorder, then built an Android client to try the same idea with a phone. With everyone’s permission, it saves speech clips for processing on my own hardware. The review screen puts each suggested task beside the words that prompted it.</p><p class="links"><a class="link" href="https://github.com/jbarnell1/listener">Source</a><a class="link" href="https://github.com/jbarnell1/listener/tree/1477bb33b175c183f7f9e90bf955c464232e1cdb/android">Android client</a></p></div>
+        <dl class="pf kv"><div><dt>When</dt><dd>2026</dd></div><div><dt>State</dt><dd>Working hardware and Android client</dd></div><div><dt>Board</dt><dd>Two-layer ESP32-S3 board, 87 by 65 mm</dd></div><div><dt>Android</dt><dd>On-device speech detection and a one-tap mic pause</dd></div><div><dt>Processing</dt><dd>WhisperX, pyannote, Ollama</dd></div></dl>
         <div class="more"><figure class="model" data-model="media/listener-board.glb"><div class="frame3d"><img src="img/listener-board.webp" width="1294" height="918" loading="lazy" alt="3D render of the Listener circuit board: an ESP32-S3 module, USB-C port, battery connector, flash chip and five buttons"><canvas role="img" aria-label="The Listener circuit board in 3D. Drag, or use the left and right arrow keys, to turn it."></canvas></div><figcaption><span class="still">The board, rendered from the layout.</span><span class="turn">The board in 3D, exported from the layout. Drag to turn it.</span></figcaption></figure><figure><img src="img/listener-dashboard.webp" width="1100" height="688" loading="lazy" alt="Listener review queue on desktop"><figcaption>The review queue, with invented data.</figcaption></figure><figure><img src="img/listener-sch-power.webp" width="967" height="691" loading="lazy" alt="Listener power schematic: USB-C connector, ESD protection, charger, load sharing, regulator and battery sensing"><figcaption>Power: USB-C in, charger, load sharing, regulator, battery sense.</figcaption></figure><figure><img src="img/listener-sch-mcu.webp" width="1437" height="1016" loading="lazy" alt="Listener schematic of the ESP32-S3 module, its switches and the NAND flash chip"><figcaption>The ESP32-S3 and the flash chip that holds a day of audio.</figcaption></figure></div>
       </article>
       <article class="panel" id="p-goingdown">
@@ -665,8 +809,8 @@ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%
       </article>
       <article class="panel" id="p-homelab">
         <h3>The homelab</h3>
-        <div class="blurb"><p class="lead">Two machines at home running about 48 containers: photos, media, documents, passwords and monitoring. Everything is reachable only over Tailscale, with no ports forwarded.</p></div>
-        <dl class="pf kv"><div><dt>When</dt><dd>Ongoing</dd></div><div><dt>State</dt><dd>Private, runs at home</dd></div><div><dt>Runs on</dt><dd>Docker, Tailscale, AdGuard Home</dd></div><div><dt>GPU</dt><dd>RTX 4070 Super, for local models</dd></div><div><dt>Backups</dt><dd>Hourly, with restic</dd></div></dl>
+        <div class="blurb"><p class="lead">My home server runs the apps that organize our photos, documents and day-to-day plans. A separate machine handles requests for local models. Interactive questions get priority over queued background jobs.</p></div>
+        <dl class="pf kv"><div><dt>When</dt><dd>Ongoing</dd></div><div><dt>State</dt><dd>Private, runs at home</dd></div><div><dt>Runs on</dt><dd>Docker, Tailscale, AdGuard Home</dd></div><div><dt>Compute</dt><dd>A shared GPU for local models</dd></div><div><dt>Backups</dt><dd>Scheduled with restic</dd></div></dl>
         
       </article>
       <article class="panel" id="p-khel">
